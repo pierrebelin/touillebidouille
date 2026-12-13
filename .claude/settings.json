@@ -25,7 +25,9 @@
   },
   "enabledPlugins": {
     "cctoolkit@cctoolkit": true,
-    "context-band@cctoolkit": true
+    "context-band@cctoolkit": true,
+    "run-lot-pane@cctoolkit": true,
+    "knowledge-pane@cctoolkit": true
   },
   "extraKnownMarketplaces": {
     "cctoolkit": {
