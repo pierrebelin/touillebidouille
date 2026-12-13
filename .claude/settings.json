@@ -23,6 +23,10 @@
       "Read(./.git/**)"
     ]
   },
+  "enabledPlugins": {
+    "cctoolkit@cctoolkit": true,
+    "context-band@cctoolkit": true
+  },
   "extraKnownMarketplaces": {
     "cctoolkit": {
       "source": {
@@ -30,8 +34,5 @@
         "repo": "pierrebelin/claude-code-toolkit"
       }
     }
-  },
-  "enabledPlugins": {
-    "cctoolkit@cctoolkit": true
   }
 }
