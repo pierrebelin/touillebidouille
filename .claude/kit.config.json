@@ -1,0 +1,11 @@
+{
+  "language": { "docs": "fr", "code": "en" },
+  "preset": "hexagonal",
+  "product": "touillebidouille",
+  "testTag": { "framework": "rust" },
+  "git": { "mutations": "allow" },
+  "commands": {
+    "build": "cargo build --all-targets",
+    "test": "cargo test --test {suite}"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "env": {
+    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "400000",
+    "CLAUDE_CODE_RETRY_WATCHDOG": "1"
+  },
+  "includeCoAuthoredBy": false,
+  "permissions": {
+    "allow": [
+      "Edit",
+      "WebSearch",
+      "Bash(cctoolkit *)",
+      "Bash(cargo *)",
+      "Bash(rtk *)",
+      "Bash(gh pr *)",
+      "Bash(xargs *)",
+      "Bash(python3 *)",
+      "Bash(git check-ignore *)"
+    ],
+    "deny": [
+      "Read(./target/**)",
+      "Read(./.git/**)"
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/statusline-command.sh\""
+  },
+  "extraKnownMarketplaces": {
+    "cctoolkit": {
+      "source": {
+        "source": "github",
+        "repo": "pierrebelin/claude-code-toolkit"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "cctoolkit@cctoolkit": true
+  }
+}
