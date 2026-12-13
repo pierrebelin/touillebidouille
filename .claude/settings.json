@@ -6,24 +6,22 @@
   "includeCoAuthoredBy": false,
   "permissions": {
     "allow": [
-      "Edit",
+      "Edit(src/**)",
+      "Edit(tests/**)",
+      "Edit(docs/**)",
+      "Edit(todo/**)",
+      "Edit(Cargo.toml)",
       "WebSearch",
       "Bash(cctoolkit *)",
       "Bash(cargo *)",
       "Bash(rtk *)",
       "Bash(gh pr *)",
-      "Bash(xargs *)",
-      "Bash(python3 *)",
       "Bash(git check-ignore *)"
     ],
     "deny": [
       "Read(./target/**)",
       "Read(./.git/**)"
     ]
-  },
-  "statusLine": {
-    "type": "command",
-    "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/statusline-command.sh\""
   },
   "extraKnownMarketplaces": {
     "cctoolkit": {
