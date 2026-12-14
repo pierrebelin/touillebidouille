@@ -6,6 +6,11 @@
   "git": { "mutations": "allow" },
   "commands": {
     "build": "cargo build --all-targets",
-    "test": "cargo test --test {suite}"
+    "test": "cargo test --test {suite}",
+    "finalCheck": {
+      "suites": [
+        { "name": "all", "run": "cargo test --locked --no-fail-fast" }
+      ]
+    }
   }
 }
