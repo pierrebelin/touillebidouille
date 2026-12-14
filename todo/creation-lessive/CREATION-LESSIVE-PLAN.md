@@ -24,7 +24,7 @@
 - [ ] 2. Le catalogue est lu dans la base par ordre de création
 - [ ] 3. Le catalogue est consultable en HTTP sans identification
 
-### Batch F3 — Consulter une recette — ⬜
+### Batch F3 — Consulter une recette — ✅ DONE (2026-12-14)
 - [ ] 1. Un visiteur obtient une recette complète avec ses précautions sans doublon
 - [ ] 2. La recette est lue dans la base avec ses étapes dans l'ordre
 - [ ] 3. La recette est consultable en HTTP sans identification

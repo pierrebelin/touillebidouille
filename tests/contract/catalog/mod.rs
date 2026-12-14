@@ -1,4 +1,5 @@
 mod laundries_endpoint;
+mod recipe_endpoint;
 
 use axum::Router;
 use axum::body::Body;
