@@ -1,6 +1,7 @@
 mod catalog_page;
 mod laundries_endpoint;
 mod recipe_endpoint;
+mod recipe_page;
 
 use axum::Router;
 use leptos::config::LeptosOptions;

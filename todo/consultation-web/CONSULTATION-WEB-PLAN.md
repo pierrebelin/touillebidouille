@@ -23,7 +23,7 @@
 - [ ] 1. Un visiteur voit dans son navigateur les lessives visibles et le libellé de leurs recettes
 - [ ] 2. Un catalogue sans lessive visible affiche un message
 
-### Batch F3 — Page recette — ⬜
+### Batch F3 — Page recette — ✅ DONE (2026-12-14)
 - [ ] 1. Les quantités, unités et rendements s'écrivent à la française
 - [ ] 2. Un visiteur voit une recette dans son navigateur, précautions en tête
 - [ ] 3. Une recette indisponible affiche un message et un retour au catalogue
