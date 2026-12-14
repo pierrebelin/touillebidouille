@@ -24,6 +24,32 @@ async fn should_store_laundry_when_recipe_is_complete() {
 }
 
 #[tokio::test]
+async fn should_store_laundry_when_name_differs_by_a_letter() {
+    let pool = migrated_pool().await;
+    insert_laundry(&pool, "Lessive Écologique", None)
+        .await
+        .unwrap();
+
+    let result = insert_laundry(&pool, "Lessive économique", None).await;
+
+    assert!(result.is_ok());
+}
+
+#[tokio::test]
+async fn should_store_recipe_when_accent_insensitive_label_is_used_in_another_laundry() {
+    let pool = migrated_pool().await;
+    let first = insert_laundry(&pool, "Première", None).await.unwrap();
+    let second = insert_laundry(&pool, "Seconde", None).await.unwrap();
+    insert_recipe(&pool, first, "À froid", 1.0, "litre")
+        .await
+        .unwrap();
+
+    let result = insert_recipe(&pool, second, "a froid", 1.0, "litre").await;
+
+    assert!(result.is_ok());
+}
+
+#[tokio::test]
 async fn should_refuse_laundry_when_name_differs_only_by_case_and_spaces() {
     let pool = migrated_pool().await;
     insert_laundry(&pool, "Lessive Maison", None).await.unwrap();
@@ -269,6 +295,171 @@ async fn should_refuse_step_when_position_already_used() {
     insert_step(&pool, recipe, 1, "Mélanger").await.unwrap();
 
     let result = insert_step(&pool, recipe, 1, "Remuer").await;
+
+    assert!(result.is_err());
+}
+
+#[tokio::test]
+async fn should_refuse_laundry_when_name_differs_only_by_accented_capital() {
+    let pool = migrated_pool().await;
+    insert_laundry(&pool, "Lessive Écologique", None).await.unwrap();
+
+    let result = insert_laundry(&pool, "lessive écologique", None).await;
+
+    assert!(result.is_err());
+}
+
+#[tokio::test]
+async fn should_refuse_laundry_when_name_differs_only_by_accents() {
+    let pool = migrated_pool().await;
+    insert_laundry(&pool, "Lessive Écologique", None).await.unwrap();
+
+    let result = insert_laundry(&pool, "LESSIVE ECOLOGIQUE", None).await;
+
+    assert!(result.is_err());
+}
+
+#[tokio::test]
+async fn should_refuse_laundry_when_name_differs_only_by_ligature() {
+    let pool = migrated_pool().await;
+    insert_laundry(&pool, "Lessive Œuf", None).await.unwrap();
+    let capital_pool = migrated_pool().await;
+    insert_laundry(&capital_pool, "lessive oeuf", None).await.unwrap();
+
+    let expanded = insert_laundry(&pool, "lessive oeuf", None).await;
+    let capital = insert_laundry(&capital_pool, "LESSIVE ŒUF", None).await;
+
+    assert!(expanded.is_err());
+    assert!(capital.is_err());
+}
+
+#[tokio::test]
+async fn should_refuse_laundry_when_name_differs_only_by_inner_spaces() {
+    let pool = migrated_pool().await;
+    insert_laundry(&pool, "Lessive Écologique", None).await.unwrap();
+
+    let result = insert_laundry(&pool, "Lessive  écologique", None).await;
+
+    assert!(result.is_err());
+}
+
+#[tokio::test]
+async fn should_refuse_laundry_when_name_differs_only_by_edge_tab() {
+    let pool = migrated_pool().await;
+    insert_laundry(&pool, "Lessive Écologique", None).await.unwrap();
+
+    let result = insert_laundry(&pool, "Lessive écologique\t", None).await;
+
+    assert!(result.is_err());
+}
+
+#[tokio::test]
+async fn should_refuse_laundry_when_name_is_only_unicode_whitespace() {
+    let pool = migrated_pool().await;
+    insert_laundry(&pool, "Témoin", None).await.unwrap();
+
+    let tab = insert_laundry(&pool, "\t", None).await;
+    let unicode = insert_laundry(&pool, "\u{00A0}\u{2009}", None).await;
+
+    assert!(tab.is_err());
+    assert!(unicode.is_err());
+}
+
+#[tokio::test]
+async fn should_refuse_laundry_when_name_is_only_zero_width_characters() {
+    let pool = migrated_pool().await;
+    insert_laundry(&pool, "Témoin", None).await.unwrap();
+
+    let result = insert_laundry(&pool, "\u{200B}\u{FEFF}", None).await;
+
+    assert!(result.is_err());
+}
+
+#[tokio::test]
+async fn should_refuse_laundry_rename_when_new_name_is_taken() {
+    let pool = migrated_pool().await;
+    insert_laundry(&pool, "Lessive Écologique", None).await.unwrap();
+    let other = insert_laundry(&pool, "Autre lessive", None).await.unwrap();
+
+    let result = sqlx::query("UPDATE laundries SET name = ? WHERE id = ?")
+        .bind("lessive ecologique")
+        .bind(other)
+        .execute(&pool)
+        .await;
+
+    assert!(result.is_err());
+}
+
+#[tokio::test]
+async fn should_refuse_recipe_when_label_differs_only_by_accented_capital() {
+    let pool = migrated_pool().await;
+    let laundry = insert_laundry(&pool, "Lessive maison", None).await.unwrap();
+    insert_recipe(&pool, laundry, "À froid", 1.0, "litre")
+        .await
+        .unwrap();
+
+    let result = insert_recipe(&pool, laundry, "à froid", 1.0, "litre").await;
+
+    assert!(result.is_err());
+}
+
+#[tokio::test]
+async fn should_refuse_recipe_when_label_differs_only_by_accents() {
+    let pool = migrated_pool().await;
+    let laundry = insert_laundry(&pool, "Lessive maison", None).await.unwrap();
+    insert_recipe(&pool, laundry, "À froid", 1.0, "litre")
+        .await
+        .unwrap();
+
+    let result = insert_recipe(&pool, laundry, "A froid", 1.0, "litre").await;
+
+    assert!(result.is_err());
+}
+
+#[tokio::test]
+async fn should_refuse_recipe_when_label_is_only_unicode_whitespace() {
+    let pool = migrated_pool().await;
+    let (laundry, _) = laundry_with_recipe(&pool).await;
+
+    let tab = insert_recipe(&pool, laundry, "\t", 1.0, "litre").await;
+    let unicode = insert_recipe(&pool, laundry, "\u{00A0}\u{2009}", 1.0, "litre").await;
+
+    assert!(tab.is_err());
+    assert!(unicode.is_err());
+}
+
+#[tokio::test]
+async fn should_refuse_step_when_text_is_only_a_tab() {
+    let pool = migrated_pool().await;
+    let (_, recipe) = laundry_with_recipe(&pool).await;
+
+    let result = insert_step(&pool, recipe, 1, "\t").await;
+
+    assert!(result.is_err());
+}
+
+#[tokio::test]
+async fn should_refuse_step_when_text_is_only_non_breaking_spaces() {
+    let pool = migrated_pool().await;
+    let (_, recipe) = laundry_with_recipe(&pool).await;
+
+    let result = insert_step(&pool, recipe, 1, "\u{00A0}\u{00A0}").await;
+
+    assert!(result.is_err());
+}
+
+#[tokio::test]
+async fn should_refuse_step_update_when_new_text_is_blank() {
+    let pool = migrated_pool().await;
+    let (_, recipe) = laundry_with_recipe(&pool).await;
+    insert_step(&pool, recipe, 1, "Mélanger").await.unwrap();
+
+    let result =
+        sqlx::query("UPDATE recipe_steps SET text = ? WHERE recipe_id = ? AND position = 1")
+            .bind("\n")
+            .bind(recipe)
+            .execute(&pool)
+            .await;
 
     assert!(result.is_err());
 }
