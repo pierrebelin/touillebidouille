@@ -1,7 +1,9 @@
+mod catalog_page;
 mod laundries_endpoint;
 mod recipe_endpoint;
 
 use axum::Router;
+use leptos::config::LeptosOptions;
 use axum::body::Body;
 use axum::http::{HeaderMap, Request, StatusCode};
 use http_body_util::BodyExt;
@@ -17,6 +19,12 @@ pub async fn migrated_pool() -> SqlitePool {
 /// Routeur de production branché sur le catalogue SQLite du pool.
 pub fn app(pool: SqlitePool) -> Router {
     router(SqliteLaundryCatalog::new(pool))
+}
+
+/// Application web branchée sur le catalogue SQLite du pool ; options par builder, sans fichier de configuration.
+pub fn web_app(pool: SqlitePool) -> Router {
+    let options = LeptosOptions::builder().output_name("touillebidouille").build();
+    touillebidouille::adapters::web::app(SqliteLaundryCatalog::new(pool), options)
 }
 
 pub struct Reply {

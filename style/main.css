@@ -1,0 +1,27 @@
+/* Mobile first, single column, no fixed width. */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { font-size: 100%; }
+
+body {
+  margin: 0;
+  padding: 1rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: #1f2933;
+  background: #ffffff;
+}
+
+main { display: block; max-width: 100%; margin: 0 auto; }
+
+h1, h2 { line-height: 1.25; }
+
+ul { padding-left: 1.25rem; }
+
+a { color: #0b5cad; }
+
+img, table { max-width: 100%; }
+
+@media (min-width: 48rem) {
+  main { max-width: 48rem; }
+}

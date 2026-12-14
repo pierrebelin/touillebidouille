@@ -19,7 +19,7 @@
 - [ ] 1. Le catalogue refuse un nom de lessive en doublon sans casse, sans accents ni blancs superflus, ou fait uniquement de blancs
 - [ ] 2. Le catalogue refuse un libellé de recette en doublon dans sa lessive, ou un libellé ou une étape faits uniquement de blancs
 
-### Batch F2 — Page catalogue — ⬜
+### Batch F2 — Page catalogue — ✅ DONE (2026-12-14)
 - [ ] 1. Un visiteur voit dans son navigateur les lessives visibles et le libellé de leurs recettes
 - [ ] 2. Un catalogue sans lessive visible affiche un message
 
