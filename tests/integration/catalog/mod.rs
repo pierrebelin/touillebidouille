@@ -1,5 +1,6 @@
 mod ingredient_referential;
 mod publish_laundry;
+mod sqlite_laundry_catalog;
 
 use sqlx::SqlitePool;
 use sqlx::sqlite::SqliteQueryResult;

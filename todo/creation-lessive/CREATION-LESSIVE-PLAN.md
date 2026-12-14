@@ -19,7 +19,7 @@
 - [ ] 1. Le catalogue publié refuse une lessive ou une recette qui viole les règles de saisie
 - [ ] 2. Le référentiel initial d'ingrédients et de précautions est publié
 
-### Batch F2 — Consulter le catalogue des lessives — ⬜
+### Batch F2 — Consulter le catalogue des lessives — ✅ DONE (2026-12-14)
 - [ ] 1. Un visiteur obtient les lessives visibles et leurs recettes complètes
 - [ ] 2. Le catalogue est lu dans la base par ordre de création
 - [ ] 3. Le catalogue est consultable en HTTP sans identification

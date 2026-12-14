@@ -1,3 +1,7 @@
+mod sqlite_laundry_catalog;
+
+pub use sqlite_laundry_catalog::SqliteLaundryCatalog;
+
 use std::str::FromStr;
 
 use sqlx::SqlitePool;
